@@ -6,14 +6,15 @@
 
 figs/squareInclusion.pdf   (fig:cell(a), Sec. 2.1)    the square inclusion in the unit cell
 figs/HomogenizationFEA.pdf (fig:cell(b), Sec. 2.1)    the Q4 mesh over the same cell, N = 8
-figs/spectrum.pdf       (fig:spectrum, Sec. 2.2)   eigenvalues of K^chi and of M, square, rho = 10
 figs/cells.pdf          (fig:cells, Sec. 5.1)      the three test cells at N = 16
 figs/mesh.pdf           (fig:mesh, Sec. 5.2)       mesh refinement, N = 16 ... 1024, three cells
+figs/error.pdf          (fig:mx-error, App. A.3)   measured error of the multiplexed preparation
 
 Every number the text quotes about a figure is ASSERTED before the figure is
 written. The test cells and the matrix-free operators are those of cells.py.
 """
 
+import logging
 import os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))     # tables/ and figs/ go to this folder
 import sys
@@ -24,10 +25,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from quantumpoissonhomogenization import cells, inversion
+from quantumpoissonhomogenization.arithmetic import poisson_isometry, exact_unit
 
 RHO = 10.0
 plt.rcParams.update({"font.size": 9, "legend.fontsize": 8, "xtick.labelsize": 8,
                      "ytick.labelsize": 8, "pdf.fonttype": 42})
+logging.getLogger("fontTools").setLevel(logging.ERROR)   # old timestamps in the Computer Modern fonts
 os.makedirs("figs", exist_ok=True)
 STYLE = {"square": ("-", "k", "o"), "cross": ("--", "0.35", "s"), "laminate": (":", "0.55", "^")}
 
@@ -159,7 +162,7 @@ def draw_mesh(Ns=(16, 32, 64, 128, 256, 512, 1024), rho=RHO, eps_p=1e-6):
         assert (Fs[16], Fs[1024], tof[16], tof[1024]) == (39, 45, 33680, 44462), (Fs, tof)
         assert 4.1e-7 <= min(errs) and max(errs) <= 8.7e-7, (min(errs), max(errs))       # "4.1e-7 to 8.6e-7"
         kP = [r["kappa_P"] for r in rows if r["geometry"] == "square" and r["N"] == 1024][0]
-        assert round(kP, -5) == 1.4e6, kP                                              # Sec. 2.5: "1.4e6"
+        assert round(kP, -5) == 1.4e6, kP                                              # separate-factor bound, N = 1024
     print(f"mesh: inverse error {min(errs):.2e} to {max(errs):.2e} (eps_p = {eps_p:g}, d = {d0}); "
           f"F = {Fs[Ns[0]]} to {Fs[Ns[-1]]}; Toffolis per U_V {tof[Ns[0]]:,} (N={Ns[0]}) to {tof[Ns[-1]]:,} (N={Ns[-1]})")
 
@@ -190,12 +193,85 @@ def draw_mesh(Ns=(16, 32, 64, 128, 256, 512, 1024), rho=RHO, eps_p=1e-6):
     fig.tight_layout(); fig.savefig("figs/mesh.pdf"); print("figs/mesh.pdf")
 
 
+def draw_error() -> None:
+    """Figure 8, App. A.3 (fig:mx-error): the measured error of the prepared vector c~(k).
+
+    (a) delta(k) = ||c~(k) - c(k)/||c(k)|| || against ||c(k)|| for every k != 0 at
+        N = 64, F = 24, under the line 16 2^-F/||c||.
+    (b) max over k of delta(k) 2^F / N against N, for F = 12, 16, ..., 32
+        (the 42 cases), with the measured bound 6.
+    Writes figs/error.pdf."""
+    def errors(n, F):
+        sv = poisson_isometry(n, F)
+        amp, vreg, vex, treg, tex, ck = sv.simulate()
+        assert ck["work_bits_left_set"] == 0 and ck["inputs_restored"] and ck["no_overflow"]
+        return np.linalg.norm(amp - exact_unit(vex), axis=1), np.linalg.norm(vex, axis=1)
+
+    # (a) one configuration, every k
+    na, Fa = 6, 24
+    ea, ca = errors(na, Fa)
+    ua = 2.0 ** -Fa
+    assert np.all(ea <= 6 * 2 ** na * ua)
+    assert ca[np.argmax(ea)] < 0.1                      # the worst k is a short vector
+    assert np.all(ea * ca <= 16 * ua)                   # delta(k) ||c(k)|| <= 16 u
+    print(f"(a) N = {2**na}, F = {Fa}: max delta = {ea.max():.2e} at ||c|| = {ca[np.argmax(ea)]:.3f}; "
+          f"max delta ||c|| 2^F = {(ea * ca).max() / ua:.2f}")
+
+    # (b) the 42 cases
+    Ns, Fs = range(2, 9), range(12, 33, 4)
+    ratio = np.array([[errors(n, F)[0].max() * 2 ** F / 2 ** n for n in Ns] for F in Fs])
+    assert ratio.max() <= 6
+    print(f"(b) max delta 2^F/N over the 42 cases: {ratio.max():.2f} at N = {2 ** list(Ns)[ratio.max(0).argmax()]}")
+    assert ratio[:, 2:].max() < 2                       # N >= 16
+    print(f"(b) max delta 2^F/N for N >= 16: {ratio[:, 2:].max():.2f}")
+
+    # figure
+    with plt.rc_context({"font.size": 8, "font.family": "serif", "mathtext.fontset": "cm", "axes.linewidth": 0.6, "xtick.major.width": 0.6,
+                         "ytick.major.width": 0.6}):
+        fig, (axa, axb) = plt.subplots(2, 1, figsize=(3.3, 4.6))
+        ink, grid = "#333333", "#dddddd"
+
+        axa.loglog(ca, ea, ".", ms=2.5, color="#2b6cb0", alpha=0.5)
+        c = np.geomspace(ca.min(), 1, 50)
+        axa.loglog(c, 16 * ua / c, "-", lw=1.2, color=ink)
+        axa.text(0.075, 16 * ua / 0.075 * 1.25, r"$16 \cdot 2^{-F}/\|c\|_2$", color=ink)
+        axa.set_xlabel(r"$\|c(k)\|_2$")
+        axa.set_ylabel(r"$\delta(k)$")
+        axa.set_title(rf"(a) every $k \neq 0$, $N = {2**na}$, $F = {Fa}$", fontsize=8)
+
+        colors = plt.cm.Blues(np.linspace(0.35, 0.95, len(Fs)))
+        markers = "os^Dvp"
+        xs = [2 ** n for n in Ns]
+        for F, row, col, mk in zip(Fs, ratio, colors, markers):
+            axb.semilogx(xs, row, "-", marker=mk, ms=4, lw=1.2, color=col, label=rf"$F = {F}$")
+        axb.axhline(6, color=ink, lw=1.0, ls="--")
+        axb.text(xs[-1], 6.15, "measured bound 6", ha="right", va="bottom", color=ink)
+        axb.set_xscale("log", base=2)
+        axb.set_xticks(xs, [str(x) for x in xs])
+        axb.set_ylim(0, 7.2)
+        axb.set_xlabel(r"$N$")
+        axb.set_ylabel(r"$\max_k \delta(k)\, 2^F / N$")
+        axb.set_title("(b) the 42 cases", fontsize=8)
+        axb.legend(ncol=3, fontsize=7, frameon=False, loc="upper right", bbox_to_anchor=(1.0, 0.86),
+                   handlelength=1.6, columnspacing=0.8)
+
+        for ax in (axa, axb):
+            ax.grid(True, color=grid, lw=0.5)
+            ax.set_axisbelow(True)
+            for s in ("top", "right"):
+                ax.spines[s].set_visible(False)
+        fig.tight_layout()
+        os.makedirs("figs", exist_ok=True)
+        fig.savefig("figs/error.pdf")
+        print("wrote figs/error.pdf")
+
+
 FIGURES = {
     "inclusion": (draw_inclusion, "the square inclusion in the unit cell (fig:cell(a), Sec. 2.1)"),
     "inclusion_mesh": (draw_inclusion_mesh, "the Q4 mesh over the cell, N = 8 (fig:cell(b), Sec. 2.1)"),
-    "spectrum":  (draw_spectrum,  "eigenvalues of K^chi and of M (fig:spectrum, Sec. 2.2)"),
     "cells":     (draw_cells,     "the three test cells (fig:cells, Sec. 5.1)"),
     "mesh":      (draw_mesh,      "mesh refinement, N = 16 ... 1024 (fig:mesh, Sec. 5.2)"),
+    "error":     (draw_error,     "measured error of the multiplexed preparation (fig:mx-error, App. A.3)"),
 }
 
 

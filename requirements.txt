@@ -1,4 +1,4 @@
-# QuantumPoissonHomogenization -- reproduces every table and figure of the three papers.
+# QuantumPoissonHomogenization -- reproduces every table and figure of the two papers.
 #   python -m pip install -r requirements.txt
 numpy>=1.26
 scipy>=1.11

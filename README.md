@@ -1,20 +1,19 @@
 # QuantumPoissonHomogenization
 
-Code for three papers by K. Suresh (UW-Madison) on quantum algorithms for periodic two-phase heat
+Code for two papers by K. Suresh (UW-Madison) on quantum algorithms for periodic two-phase heat
 conduction, discretized by bilinear (Q4) finite elements on a structured periodic mesh. One package,
 `quantumpoissonhomogenization`, holds the code the papers share; each paper has its own folder under
 `papers/` with the scripts that reproduce its tables, figures, and listings.
 
 | folder | paper |
 |---|---|
-| `papers/multiplexed` | *Multiplexed state preparation by CORDIC arithmetic for the periodic Poisson isometry* |
-| `papers/inversion` | *A Preconditioned Quantum Linear Solver for Periodic Two-Phase Heat Conduction with Mesh-Independent Condition Number* |
+| `papers/inversion` | *A Preconditioned Quantum Linear Solver for the Periodic Two-Phase Poisson Problem with Mesh-Independent Condition Number* (Appendix A: multiplexed state preparation by CORDIC arithmetic) |
 | `papers/readout` | *Quantum Readout of the Effective Conductivity of Periodic Two-Phase Media by a Least-Squares Range Projection* |
 
-The three papers build on each other. The preconditioned cell operator
+The two papers build on each other. The preconditioned cell operator
 `M = (K^+)^{1/2} K^chi (K^+)^{1/2} / sigma_max` factors as `V^T Sigmatilde V`, where
-`V = W^{1/2} G (K^+)^{1/2}` is a partial isometry; the multiplexed paper prepares the unit vector of
-`V` at every wavenumber by fixed-point arithmetic, the inversion paper block-encodes `M` with
+`V = W^{1/2} G (K^+)^{1/2}` is a partial isometry; the inversion paper prepares the unit vector of
+`V` at every wavenumber by fixed-point arithmetic (Appendix A), block-encodes `M` with
 subnormalization 1 and condition number at most `rho` and inverts it by QSVT, and the readout paper
 reads out the effective conductivity as a least-squares residual with `Vs = Sigmatilde^{1/2} V`.
 
@@ -38,7 +37,6 @@ Every script writes its `tables/` and `figs/` into its own paper folder, whereve
 committed. Install the package first, in the Python environment that runs the scripts
 (`pip install -e .` from the repository root, or `pip install -r requirements.txt`).
 
-    cd papers/multiplexed && python makeTables.py && python makeFigures.py
     cd papers/inversion   && python makeTables.py && python makeFigures.py
     cd papers/readout     && python makeTables.py && python makeFigures.py
 
