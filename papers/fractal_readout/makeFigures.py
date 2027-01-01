@@ -16,6 +16,7 @@ The TikZ figures (pipeline, oracle, block encoding, readout circuit) are part of
 """
 import os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))     # figs/ goes to this folder
+import logging
 import sys
 
 import numpy as np
@@ -29,6 +30,8 @@ from quantumpoissonhomogenization.fractal import (carpet, deterministic_carpet, 
                                                   classical_ops, T_OP, T_TOF)
 from quantumpoissonhomogenization.reproduce import dispatch
 
+logging.getLogger("fontTools").setLevel(logging.ERROR)   # harmless font-timestamp warnings when matplotlib
+                                                        # subsets the Computer Modern fonts into the PDF
 FIGDIR = "figs"
 BLUE, BEIGE = "#2b6cb0", "#f2e8cf"                     # high and low permeability
 CMAP = ListedColormap([BLUE, BEIGE])
