@@ -6,5 +6,6 @@ build/
 dist/
 tables/
 figs/
+venv/
 .vscode/
 .ipynb_checkpoints/
