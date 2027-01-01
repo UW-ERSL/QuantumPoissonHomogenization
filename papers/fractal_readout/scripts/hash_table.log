@@ -1,5 +1,0 @@
-independent choices                                | c=1 mean 0.0971 std 0.0547 | c=2 mean 0.2323 std 0.0352
-feistel{'w': 32, 'R': 10}                ANDs= 160 | c=1 mean 0.0995 (z=+1.0) std 0.0561 | c=2 mean 0.2352 (z=+1.8) std 0.0359
-feistel{'w': 32, 'R': 6}                 ANDs=  96 | c=1 mean 0.0960 (z=-0.4) std 0.0612 | c=2 mean 0.2142 (z=-10.0) std 0.0452
-feistel_mix{'R': 4, 'inject': 'spread', 'ands_per_round': 4} ANDs=  16 | c=1 mean 0.1076 (z=+3.9) std 0.0646 | c=2 mean 0.2417 (z=+5.6) std 0.0398
-feistel_mix{'R': 4, 'inject': 'spread', 'ands_per_round': 8} ANDs=  32 | c=1 mean 0.0994 (z=+0.9) std 0.0568 | c=2 mean 0.2326 (z=+0.1) std 0.0369

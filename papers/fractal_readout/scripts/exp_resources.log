@@ -1,7 +1,0 @@
-Toffoli per query: U_M 89590, U_Y 45128
-rho=   10 eps= 1e-01 inverse: D=   41 alpha_q=   10.16 N_ae=      958 queries(x5)=3.926e+05 Toffoli=3.517e+10 | projector: 2t=  14 N_ae=    95 queries(x5)=1.323e+04 Toffoli=5.970e+08 | ratio 59
-rho=   10 eps= 1e-02 inverse: D=   63 alpha_q=   12.08 N_ae=    11388 queries(x5)=7.174e+06 Toffoli=6.427e+11 | projector: 2t=  22 N_ae=   943 queries(x5)=2.074e+05 Toffoli=9.357e+09 | ratio 69
-rho=   10 eps= 1e-03 inverse: D=   87 alpha_q=   13.93 N_ae=   131254 queries(x5)=1.142e+08 Toffoli=1.023e+13 | projector: 2t=  28 N_ae=  9425 queries(x5)=2.639e+06 Toffoli=1.191e+11 | ratio 86
-rho=  100 eps= 1e-01 inverse: D=  409 alpha_q=  100.64 N_ae=     9486 queries(x5)=3.880e+07 Toffoli=3.476e+12 | projector: 2t=  42 N_ae=    95 queries(x5)=3.969e+04 Toffoli=1.791e+09 | ratio 1941
-rho=  100 eps= 1e-02 inverse: D=  639 alpha_q=  120.77 N_ae=   113820 queries(x5)=7.273e+08 Toffoli=6.516e+13 | projector: 2t=  64 N_ae=   943 queries(x5)=6.032e+05 Toffoli=2.722e+10 | ratio 2394
-rho=  100 eps= 1e-03 inverse: D=  869 alpha_q=  138.49 N_ae=  1305262 queries(x5)=1.134e+10 Toffoli=1.016e+15 | projector: 2t=  88 N_ae=  9425 queries(x5)=8.294e+06 Toffoli=3.743e+11 | ratio 2715

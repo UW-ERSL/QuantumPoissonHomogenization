@@ -1,43 +1,44 @@
 # Ensemble-mean readout for random fractal media (papers/fractal_readout)
 
-Scripts for the paper *Quantum Amplitude-Estimation Readout of Effective Permeability in Random
-Fractal Porous Media*. The medium is a binary random carpet on an `N x N` periodic Q4 grid
-(`N = 4^L`); a reversible Feistel-type hash turns a seed and the ancestor digits of an element into
-its rock type, and the readout returns the ensemble mean of `k_eff / k_max` over all seeds in
-superposition. The projector (least-squares) readout is the main readout; the inverse readout is
-kept as a baseline.
+`tutorial.ipynb` walks through Listings 1 to 3 of Sec. 6, each with its purpose and the output printed in
+the paper: the geometry oracle, then the ensemble-mean readout in the reference implementation, then the
+readout for one seed as one gate-level circuit. It is generated from the same constants the `listings`
+check asserts, so run `python makeTables.py tutorial` after changing a listing rather than editing the
+notebook.
 
-These scripts are self-contained: run them from any folder with the Python that has numpy, scipy,
-matplotlib, qiskit and qiskit-aer installed. QSVT phases are computed by `scripts/qsp_phases.py`
-(no pyqsp needed). Each script asserts the numbers the paper quotes; its output is saved next to it
-as a `.log` file.
+Scripts for the paper *Quantum Amplitude-Estimation Readout of Effective Permeability in Random Fractal
+Porous Media*. The medium is a binary random carpet on an `N x N` periodic Q4 grid, `N = 4^L`; a
+reversible Feistel-type hash of the seed and of the base-4 digits of an element decides whether the element
+is a low-permeability inclusion. With `H_s = Sigmatilde_s^{1/2} V` and `g_s = Sigmatilde_s^{1/2} ehat`,
+`k_eff,s / k_max = g_s^T (I - Pi_{H_s}) g_s`; the Chebyshev filter `Phi` of degree
+`D_Phi = 2 ceil(sqrt(rho)/2 ln(2/eps_p))` approximates `I - Pi`, and amplitude estimation reads out the
+average of `g_s^T Phi(H_s H_s^T) g_s` over all seeds in superposition. The code is
+`quantumpoissonhomogenization.fractal`.
 
-## Scripts (`scripts/`)
-
-| script | claim asserted or result produced | section |
+| command | reproduces | time |
 |---|---|---|
-| `check_energy_readout.py` | the energy and preconditioned forms of k_eff agree with the flux-averaged FE solution to 1e-9 | 2.4 |
-| `hash_table.py` | Table 2: 1000 seeds per candidate permutation, compared with independent draws | 3.4 |
-| `check_oracle.py` | the Qiskit oracle reproduces the classical carpet; Toffoli counts of Table 4 | 3.5, 6 |
-| `check_readout.py` | claims of Sec. 5.1 (inverse readout), 64 seeds at N = 16 and 64 | 5.1, 6.2 |
-| `check_lsq_readout.py` | claims of Sec. 5.2 (projector readout), 64 seeds at N = 16 and 64 | 5.2, 6.2 |
-| `check_lsq_identity.py` | the least-squares identity at rho = 1e4; polynomial degrees 640 and 63,969 | 5.3 |
-| `exp_circuit.py` (+ `circuit_pipeline.py`, `qsp_phases.py`) | gate-level readout circuit vs filtered value and FE, 16 seeds (Figure 9) | 6.3 |
-| `exp_seed_register.py` (+ `oracle_small.py`) | seed register and 4-bit hash in the circuit: amplitude = average over all 16 seeds (about 80 min) | 6.3 |
-| `exp_condition_l2.py`, `exp_accuracy_lsq.py` | kappa(M_s) = rho up to N = 256; amplitude-estimation error vs eps | 6.3 |
-| `exp_accuracy.py` | seed standard deviation 0.026 at N = 64 | 7 |
-| `exp_classical_cost.py` | operations per unknown of one multigrid-preconditioned solve | 7 |
-| `exp_crossover.py` | the classical and quantum run times of Figure 10 | 7 |
-| `hash_trace.py` | the specification of P and T, and a traced pair of elements | App. A |
-| `oracle_example.py`, `readout_example.py`, `circuit_example.py` | Listings 1, 2 and 3 | 6 |
+| `python makeTables.py` | the two tables: `hash` (Table 2), `oracle_cost` (Table 4) | about 10 minutes, 4 processes |
+| `python makeTables.py oracle_cost` | one table | about 1 minute |
+| `python makeTables.py checks` | the ten checks below | about 15 minutes |
+| `python makeTables.py energy` | Sec. 2.4: energy and preconditioned forms of `k_eff` against the flux-averaged FE solution | seconds |
+| `python makeTables.py inverse` | Sec. 5.1: the inverse readout, 64 seeds, `N = 16` and `64`, against FE; amplitude estimation | a few minutes |
+| `python makeTables.py projector` | Sec. 5.2: the projector readout, 64 seeds, `N = 16` and `64`; the filter bound; 41,470 queries | a few minutes |
+| `python makeTables.py lsq_identity` | Sec. 5.3: the least-squares form at `rho = 1e4`; degrees 640 and 63,969 | seconds |
+| `python makeTables.py condition` | Sec. 6.3: `kappa(M_s) = rho` and `kappa(K^chi_s)` up to `N = 256`, 8 seeds | a few minutes |
+| `python makeTables.py accuracy` | Sec. 6.3: amplitude-estimation error against `eps` | seconds after `projector` |
+| `python makeTables.py seed_std` | Sec. 7: seed standard deviation 0.026 at `N = 64` | seconds after `projector` |
+| `python makeTables.py classical_cost` | Sec. 7: operations per unknown of one multigrid-preconditioned solve | about 1 minute |
+| `python makeTables.py crossover` | Sec. 7, Figure 10: classical and quantum run times and where they cross | seconds |
+| `python makeTables.py hash_trace` | App. A: the specification of `P` and `T`, and a traced pair of elements | seconds |
+| `python makeTables.py circuits` | the two gate-level runs below | about 2 hours |
+| `python makeTables.py circuit` | Sec. 6.3: the readout circuit for 16 seeds at `N = 16` against the filter and FE; writes `results/circuit.csv` | about 45 minutes |
+| `python makeTables.py seed_register` | Sec. 6.3: all 16 seeds of a 4-bit hash in superposition, oracle inside the circuit | about 80 minutes |
+| `python makeTables.py listings` | Listings 1 to 3 of Sec. 6, output compared with the paper | about 1 minute |
+| `python makeTables.py tutorial` | regenerates `tutorial.ipynb` from Listings 1 to 3 | seconds |
+| `python makeFigures.py` | `fractal_kinds`, `carpets`, `model`, `projector`, `circuit`, `crossover` | seconds |
 
-Helper modules: `oracle.py` (geometry oracle, classical and Qiskit), `oracle_small.py` (the same
-oracle with a 4-bit hash), `solver.py` (periodic Q4 finite element solver), `perms.py` and
-`harness.py` (candidate permutations, classical carpet generator, independent-draw reference),
-`check_readout.py` and `check_lsq_readout.py` (operators, polynomials, amplitude-estimation sampling).
-
-## Figures (`figures/`)
-
-`make_*.py` draw the data figures of the paper from the scripts and their logs, for example
-`python figures/make_circuit_fig.py`. The output files are written into `figures/` and are not
-committed. The TikZ figures (pipeline, block encoding, readout circuit) live in the paper source.
+`results/circuit.csv` is committed, so `python makeFigures.py circuit` draws Figure 9 without the 45-minute
+run; `python makeTables.py circuit` rewrites it. The checks `accuracy` and `seed_std` reuse the spectra that
+`projector` caches in the temporary folder. Aer runs the gate-level circuits on one thread, so the run times
+above are for one core. The TikZ figures of the paper (pipeline, oracle, block encoding, readout circuit)
+are part of the paper source, not of this folder.

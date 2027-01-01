@@ -11,10 +11,11 @@ requires-python = ">=3.10"
 dependencies = ["numpy>=1.26", "scipy>=1.11", "qiskit>=1.0"]
 
 [project.optional-dependencies]
-papers = ["matplotlib>=3.7", "pyqsp>=0.2"]
+papers = ["matplotlib>=3.7", "pyqsp>=0.2", "qiskit-aer>=0.14", "pyamg>=5.0"]
 
 [project.urls]
 Repository = "https://github.com/UW-ERSL/QuantumPoissonHomogenization"
 
 [tool.setuptools]
-packages = ["quantumpoissonhomogenization", "quantumpoissonhomogenization.arithmetic"]
+packages = ["quantumpoissonhomogenization", "quantumpoissonhomogenization.arithmetic",
+            "quantumpoissonhomogenization.fractal"]

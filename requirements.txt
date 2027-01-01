@@ -1,8 +1,10 @@
-# QuantumPoissonHomogenization -- reproduces every table and figure of the two papers.
+# QuantumPoissonHomogenization -- reproduces every table and figure of the three papers.
 #   python -m pip install -r requirements.txt
 numpy>=1.26
 scipy>=1.11
 matplotlib>=3.7
 qiskit>=1.0
-pyqsp>=0.2            # QSVT phases
+pyqsp>=0.2            # QSVT phases (papers/inversion, papers/readout)
+qiskit-aer>=0.14      # papers/fractal_readout: gate-level simulation
+pyamg>=5.0            # papers/fractal_readout: classical multigrid cost
 -e .

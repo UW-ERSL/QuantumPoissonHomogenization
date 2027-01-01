@@ -1,7 +1,0 @@
-N=16 rho=10000: sbar - psi^T M^+ psi = 0.614327255806, g^T (I - Pi) g = 0.614327255806, singular values of Y in [3.5290e-01, 1.000000], rho^-1/2 = 1.0000e-02
-rho=10 eps_p=0.0033: inverse degree D = 63, least-squares degree 2t = 22
-rho=10 eps_p=1e-06: inverse degree D = 145, least-squares degree 2t = 46
-rho=100 eps_p=0.0033: inverse degree D = 639, least-squares degree 2t = 64
-rho=100 eps_p=1e-06: inverse degree D = 1451, least-squares degree 2t = 146
-rho=10000 eps_p=0.0033: inverse degree D = 63969, least-squares degree 2t = 640
-rho=10000 eps_p=1e-06: inverse degree D = 145087, least-squares degree 2t = 1452

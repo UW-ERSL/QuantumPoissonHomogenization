@@ -1,7 +1,7 @@
 # QuantumPoissonHomogenization
 
-Code for two papers by K. Suresh (UW-Madison) on quantum algorithms for periodic two-phase heat
-conduction, discretized by bilinear (Q4) finite elements on a structured periodic mesh. One package,
+Code for three papers by K. Suresh (UW-Madison) on quantum algorithms for periodic two-phase heat
+conduction and Darcy flow, discretized by bilinear (Q4) finite elements on a structured periodic mesh. One package,
 `quantumpoissonhomogenization`, holds the code the papers share; each paper has its own folder under
 `papers/` with the scripts that reproduce its tables, figures, and listings.
 
@@ -9,13 +9,17 @@ conduction, discretized by bilinear (Q4) finite elements on a structured periodi
 |---|---|
 | `papers/inversion` | *A Preconditioned Quantum Linear Solver for the Periodic Two-Phase Poisson Problem with Mesh-Independent Condition Number* (Appendix A: multiplexed state preparation by CORDIC arithmetic) |
 | `papers/readout` | *Quantum Readout of the Effective Conductivity of Periodic Two-Phase Media by a Least-Squares Range Projection* |
+| `papers/fractal_readout` | *Quantum Amplitude-Estimation Readout of Effective Permeability in Random Fractal Porous Media* |
 
 The two papers build on each other. The preconditioned cell operator
 `M = (K^+)^{1/2} K^chi (K^+)^{1/2} / sigma_max` factors as `V^T Sigmatilde V`, where
 `V = W^{1/2} G (K^+)^{1/2}` is a partial isometry; the inversion paper prepares the unit vector of
 `V` at every wavenumber by fixed-point arithmetic (Appendix A), block-encodes `M` with
 subnormalization 1 and condition number at most `rho` and inverts it by QSVT, and the readout paper
-reads out the effective conductivity as a least-squares residual with `Vs = Sigmatilde^{1/2} V`.
+reads out the effective conductivity as a least-squares residual with `Vs = Sigmatilde^{1/2} V`. The
+fractal readout paper applies that readout to an ensemble of random fractal media: the seed of the
+realization is a quantum register, a reversible hash generates the geometry, and amplitude estimation
+returns the ensemble-mean effective permeability.
 
 ## Install
 
@@ -24,7 +28,7 @@ reads out the effective conductivity as a least-squares residual with `Vs = Sigm
     python -m pip install -r requirements.txt       # installs the package in editable mode
 
 The package needs numpy, scipy, and Qiskit; the paper scripts also need matplotlib and pyqsp (QSVT
-phases). On Debian or Ubuntu system
+phases), and the fractal readout scripts need qiskit-aer and pyamg. On Debian or Ubuntu system
 Python, pyqsp fails to build (`AttributeError: install_layout`); use a virtual environment:
 
     python -m venv venv && . venv/bin/activate
@@ -39,8 +43,10 @@ committed. Install the package first, in the Python environment that runs the sc
 
     cd papers/inversion   && python makeTables.py && python makeFigures.py
     cd papers/readout     && python makeTables.py && python makeFigures.py
+    cd papers/fractal_readout && python makeTables.py && python makeFigures.py
 
-Each folder holds only `makeTables.py` and `makeFigures.py`. Without arguments, `makeTables.py` writes the
+Each folder holds `makeTables.py` and `makeFigures.py`, and some a `tutorial.ipynb` that walks through
+the listings of the paper. Without arguments, `makeTables.py` writes the
 tables; `python makeTables.py checks` runs the checks of the numbers the text quotes outside the tables,
 `python makeTables.py listings` runs the code listings of the paper and compares their output with the
 output printed in the paper, and `python makeTables.py --list` lists every name. Every script asserts
@@ -60,6 +66,7 @@ commands, the sections they reproduce, and their run times.
 | `circuits.py` | Qiskit circuits for the square: `Q(k)` from uniformly controlled rotations, `U_V`, `U_Sigma`, the inverse, and the readout | inversion, readout |
 | `emulation.py` | the readout amplitude with the gate-level `U_V`, exact unitaries within `delta`, amplitude-estimation sampling | readout |
 | `readout.py` | the least-squares readout (matrix-free, Qiskit, gate-level arithmetic) and its cost against the readout through the inverse | readout |
+| `fractal/` | random fractal carpet and its reversible hash, the geometry oracle as a Qiskit circuit, finite elements for `k_eff`, the inverse and projector readouts in the reference implementation, and the gate-level readout circuit with and without the seed register | fractal readout |
 | `reproduce.py` | the command line of the paper scripts, and the check of a listing against the paper | all |
 
 ## License

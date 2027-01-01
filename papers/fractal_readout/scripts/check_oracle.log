@@ -1,4 +1,0 @@
-N=16 L=2 c=2: 42 qubits, Toffoli 130, CNOT 1153, NOT 217; all 256 elements x 3 seeds match, registers restored
-N=64 L=3 c=2: 47 qubits, Toffoli 197, CNOT 1728, NOT 327; all 4096 elements x 3 seeds match, registers restored
-N=256 L=4 c=2: 52 qubits, Toffoli 262 + 3 for the 3-controlled OR = 265, CNOT 2304; 500 random elements match
-N=1024 L=5 c=2: 57 qubits, Toffoli 328 + 5 for the 4-controlled OR = 333, CNOT 2880; 500 random elements match

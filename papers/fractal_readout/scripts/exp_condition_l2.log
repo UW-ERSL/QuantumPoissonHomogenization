@@ -1,6 +1,0 @@
-N=  32 L=2 kappa(K) min 2.263e+04 max 5.136e+04 | kappa(M)/rho min 1.000000 max 1.000000
-N=  64 L=2 kappa(K) min 7.927e+04 max 1.969e+05 | kappa(M)/rho min 1.000000 max 1.000000
-N= 128 L=2 kappa(K) min 3.102e+05 max 7.823e+05 | kappa(M)/rho min 1.000000 max 1.000000
-N= 256 L=2 kappa(K) min 1.238e+06 max 3.127e+06 | kappa(M)/rho min 1.000000 max 1.000000
-N= 256 L=3 kappa(K) min 1.526e+06 max 3.247e+06 | kappa(M)/rho min 1.000000 max 1.000000
-N= 256 L=4 kappa(K) min 1.499e+06 max 3.157e+06 | kappa(M)/rho min 1.000000 max 1.000000
