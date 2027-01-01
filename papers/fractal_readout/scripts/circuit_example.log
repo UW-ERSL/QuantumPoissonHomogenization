@@ -1,0 +1,2 @@
+17 qubits, 132042 CNOTs, filter degree 22
+circuit A_s = 0.639920, exact k_eff/k_max = 0.640570

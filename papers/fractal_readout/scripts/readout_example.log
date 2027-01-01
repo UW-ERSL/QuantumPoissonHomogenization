@@ -1,0 +1,3 @@
+degree = 22, N_ae = 943, queries = 41470
+A = 0.65401, A_hat = 0.65406
+mean k_eff/k_max: exact 0.65402, estimate 0.65406

@@ -1,0 +1,4 @@
+rho=10 eps=0.01 eps_p=0.003333: D=63 C=12.082
+N= 16 L=2 seeds=64: mean k_eff/k_max=0.65778 (seed std 0.0417), mean sbar=0.77434, A=0.00965, |E sbar - C A - target|=1.1e-05 <= eps_p; AE M=11388, queries (2M-1)D=1.435e+06, P(err<=2eps/3)=0.999 (>= 0.811), median of 5: 1.0000 (>= 0.950)
+N= 64 L=3 seeds=64: mean k_eff/k_max=0.42062 (seed std 0.0260), mean sbar=0.60599, A=0.01534, |E sbar - C A - target|=2.1e-06 <= eps_p; AE M=11388, queries (2M-1)D=1.435e+06, P(err<=2eps/3)=0.915 (>= 0.811), median of 5: 0.9975 (>= 0.950)
+all Section 5 claims asserted

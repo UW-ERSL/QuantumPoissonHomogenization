@@ -1,0 +1,23 @@
+N=16 L=2 c=2 w=4 rho=10 eps_p=0.003333: filter degree 22, phase fit error 4.9e-15
+oracle: 14 qubits, 34 Toffoli; matches the classical hash on all 4096 basis states
+circuit: 23 qubits, cx 193508, u 123532; transpile 2s
+simulation 4644s
+seed  0: inclusions 0.250; filtered value 0.6547914315; k_eff/k_max 0.655461
+seed  1: inclusions 0.250; filtered value 0.6607253302; k_eff/k_max 0.661403
+seed  2: inclusions 0.250; filtered value 0.6456531718; k_eff/k_max 0.646315
+seed  3: inclusions 0.250; filtered value 0.6381935577; k_eff/k_max 0.638820
+seed  4: inclusions 0.250; filtered value 0.6381935577; k_eff/k_max 0.638820
+seed  5: inclusions 0.250; filtered value 0.6456531718; k_eff/k_max 0.646315
+seed  6: inclusions 0.250; filtered value 0.6607253302; k_eff/k_max 0.661403
+seed  7: inclusions 0.250; filtered value 0.6547914315; k_eff/k_max 0.655461
+seed  8: inclusions 0.250; filtered value 0.6456531718; k_eff/k_max 0.646315
+seed  9: inclusions 0.250; filtered value 0.6381935577; k_eff/k_max 0.638820
+seed 10: inclusions 0.250; filtered value 0.6547914315; k_eff/k_max 0.655461
+seed 11: inclusions 0.250; filtered value 0.6607253302; k_eff/k_max 0.661403
+seed 12: inclusions 0.250; filtered value 0.6607253302; k_eff/k_max 0.661403
+seed 13: inclusions 0.250; filtered value 0.6547914315; k_eff/k_max 0.655461
+seed 14: inclusions 0.250; filtered value 0.6381935577; k_eff/k_max 0.638820
+seed 15: inclusions 0.250; filtered value 0.6456531718; k_eff/k_max 0.646315
+circuit amplitude 0.6498408728 (imag -1.4e-13); mean filtered value 0.6498408728; |diff| 7.5e-13
+mean k_eff/k_max 0.650500; |amplitude - mean k_eff/k_max| 6.6e-04 (eps_p = 0.003333); distinct k_eff values 4; seed std 0.0086
+all seed-register claims asserted

@@ -1,0 +1,10 @@
+rho=10 eps=0.01: filter degree 2t=22, max|f| on [rho^-1/2,1] = 1.49e-03; N_ae=943, queries=41470 (inverse readout: D=63, alpha_q=12.08, N_ae=11388, queries=1434825)
+N= 16 L=2: max per-seed |g^T(I-Pi)g - k_eff| = 5.6e-16; mean k_eff/k_max=0.65778, A=0.65777, |A - mean|=1.6e-05; P(err<=2eps/3)=0.936 (>= 0.811), median of 5: 0.9988 (>= 0.950)
+N= 64 L=3: max per-seed |g^T(I-Pi)g - k_eff| = 3.1e-15; mean k_eff/k_max=0.42062, A=0.42061, |A - mean|=1.1e-05; P(err<=2eps/3)=0.935 (>= 0.811), median of 5: 0.9988 (>= 0.950)
+all Section 5.2 claims asserted
+
+real	19m9.435s
+user	65m27.126s
+sys	0m24.402s
+
+[exited with code 0]

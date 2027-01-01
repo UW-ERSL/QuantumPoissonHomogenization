@@ -1,0 +1,20 @@
+Specification
+  K = 0x8E3A5C71, T(d) = XOR over set bits b of d of (K <<< 7b)
+    T(2^0) = 0x8E3A5C71
+    T(2^1) = 0x1D2E38C7
+    T(2^2) = 0x971C638E
+    T(2^3) = 0x8E31C74B
+  C_l = 0x9E3779B9 * l mod 2^32: C_1 = 0x9E3779B9, C_2 = 0x3C6EF372, C_3 = 0xDAA66D2B, C_4 = 0x78DDE6E4
+  gamma_t = (0x9E3779B9 t) xor 0x7F4A7C15 mod 2^16: gamma_1 = 0x05AC, gamma_2 = 0x8F67, gamma_3 = 0x113E, gamma_4 = 0x9AF1
+
+Trace, seed s = 0x9C6A6A02, L = 2, c = 2
+element (1,6)
+  l=1: (a,b)=(0,1) d= 1  T(d)=0x8E3A5C71  input to P=0x8C674FCA  r_l=0x29654823  top2=00  xi=1
+  l=2: (a,b)=(1,2) d= 6  T(d)=0x8A325B49  input to P=0x9F39E018  r_l=0x944FC2DC  top2=10  xi=0
+  chi = 0
+element (1,7)
+  l=1: (a,b)=(0,1) d= 1  T(d)=0x8E3A5C71  input to P=0x8C674FCA  r_l=0x29654823  top2=00  xi=1
+  l=2: (a,b)=(1,3) d= 7  T(d)=0x04080738  input to P=0x1103BC69  r_l=0x088161DC  top2=00  xi=1
+  chi = 1
+
+Level-2 inputs of the two elements differ in 16 bits with T, and in 1 bit with low-bit injection

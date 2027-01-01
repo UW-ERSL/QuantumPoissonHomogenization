@@ -1,0 +1,6 @@
+N=64 L=3: mean k_eff/k_max 0.42062
+  eps= 1e-01 degree= 14 N_ae=    95 queries=2.646e+03 (x5 runs 1.323e+04) poly err=5.0e-05 AE median-of-5 p95 err=3.84e-03 (p95/eps=0.038)
+  eps= 3e-02 degree= 18 N_ae=   315 queries=1.132e+04 (x5 runs 5.661e+04) poly err=1.8e-05 AE median-of-5 p95 err=4.79e-03 (p95/eps=0.160)
+  eps= 1e-02 degree= 22 N_ae=   943 queries=4.147e+04 (x5 runs 2.074e+05) poly err=1.1e-05 AE median-of-5 p95 err=2.09e-03 (p95/eps=0.209)
+  eps= 3e-03 degree= 26 N_ae=  3142 queries=1.634e+05 (x5 runs 8.168e+05) poly err=1.5e-06 AE median-of-5 p95 err=1.65e-04 (p95/eps=0.055)
+  eps= 1e-03 degree= 28 N_ae=  9425 queries=5.278e+05 (x5 runs 2.639e+06) poly err=2.3e-06 AE median-of-5 p95 err=1.79e-04 (p95/eps=0.179)
