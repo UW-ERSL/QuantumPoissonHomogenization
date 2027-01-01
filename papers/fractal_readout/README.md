@@ -17,7 +17,7 @@ average of `g_s^T Phi(H_s H_s^T) g_s` over all seeds in superposition. The code 
 
 | command | reproduces | time |
 |---|---|---|
-| `python makeTables.py` | the two tables: `hash` (Table 2), `oracle_cost` (Table 4) | about 10 minutes, 4 processes |
+| `python makeTables.py` | the two tables: `hash` (Table 2), `oracle_cost` (Table 3) | about 10 minutes, 4 processes |
 | `python makeTables.py oracle_cost` | one table | about 1 minute |
 | `python makeTables.py checks` | the ten checks below | about 15 minutes |
 | `python makeTables.py energy` | Sec. 2.4: energy and preconditioned forms of `k_eff` against the flux-averaged FE solution | seconds |
