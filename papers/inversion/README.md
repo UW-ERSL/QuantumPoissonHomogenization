@@ -5,8 +5,8 @@ printed in the paper: the package as a library, then the gate-level isometry, th
 inverse as one circuit. It is generated from the same constants the `listings` check asserts, so
 run `makeTables.py tutorial` after changing a listing rather than editing the notebook.
 
-Scripts for the paper *A Preconditioned Quantum Linear Solver for the Periodic Two-Phase Poisson Problem with
-Mesh-Independent Condition Number*. The preconditioned operator `M = V^T Sigmatilde V` is block-encoded
+Scripts for the paper *Mesh-Independent Preconditioning of Quantum Linear Solvers for the Periodic Two-Phase
+Poisson Problem*. The preconditioned operator `M = V^T Sigmatilde V` is block-encoded
 with subnormalization 1 and condition number at most `rho` for every mesh size, and QSVT with the odd
 polynomial `q_t` of degree `d_t = 2t - 1` block-encodes its inverse. The code is
 `quantumpoissonhomogenization.inversion` and the modules it uses. Appendix A, the multiplexed
