@@ -759,7 +759,7 @@ LISTINGS = {f"listing{i}": (lambda n=f"listing{i}", c=c, e=e: run_listing(n, c, 
 def make_tutorial() -> None:
     """Write tutorial.ipynb from the same constants the listings check asserts."""
     write_notebook("tutorial.ipynb",
-                   "A preconditioned quantum linear solver for the periodic two-phase Poisson problem",
+                   "Mesh-independent preconditioning of quantum linear solvers for the periodic two-phase Poisson problem",
                    "The three listings of Section 4 of the paper, with the output printed there. "
                    "They go from the package used as a library, through the gate-level isometry, "
                    "to the whole inverse as one circuit.\n"

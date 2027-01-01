@@ -7,7 +7,7 @@ conduction, discretized by bilinear (Q4) finite elements on a structured periodi
 
 | folder | paper |
 |---|---|
-| `papers/inversion` | *A Preconditioned Quantum Linear Solver for the Periodic Two-Phase Poisson Problem with Mesh-Independent Condition Number* (Appendix A: multiplexed state preparation by CORDIC arithmetic) |
+| `papers/inversion` | *Mesh-Independent Preconditioning of Quantum Linear Solvers for the Periodic Two-Phase Poisson Problem* (Appendix A: multiplexed state preparation by CORDIC arithmetic) |
 | `papers/readout` | *Quantum Readout of the Effective Conductivity of Periodic Two-Phase Media by a Least-Squares Range Projection* |
 
 The two papers build on each other. The preconditioned cell operator
