@@ -28,6 +28,7 @@ average of `g_s^T Phi(H_s H_s^T) g_s` over all seeds in superposition. The code 
 | `python makeTables.py accuracy` | Sec. 6.3: amplitude-estimation error against `eps` | seconds after `projector` |
 | `python makeTables.py seed_std` | Sec. 7: seed standard deviation 0.026 at `N = 64` | seconds after `projector` |
 | `python makeTables.py classical_cost` | Sec. 7: operations per unknown of one multigrid-preconditioned solve | about 1 minute |
+| `python makeTables.py uv_precision` | Sec. 7: block error of the compiled `U_V` against its fractional bits `F`, the readout error it causes, and `F` at `N = 1024` | about 1 minute |
 | `python makeTables.py crossover` | Sec. 7, Figure 10: classical and quantum run times and where they cross | seconds |
 | `python makeTables.py hash_trace` | App. A: the specification of `P` and `T`, and a traced pair of elements | seconds |
 | `python makeTables.py circuits` | the two gate-level runs below | about 2 hours |

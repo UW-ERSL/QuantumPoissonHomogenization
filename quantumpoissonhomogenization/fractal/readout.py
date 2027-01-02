@@ -100,12 +100,29 @@ T_OP, T_TOF = 330e-12, 170e-6         # one classical operation on one core; one
 SIGMA, C_CL = 0.026, 1e3              # seed standard deviation at N = 64; operations per unknown of one solve
 
 
+C_UV = 3.0                            # block error of the compiled U_V: delta <= C_UV (N + 16) 2^-F (checked, N = 8 to 256)
+
+
+def uv_bits(N, eps, rho=10.0):
+    """Fractional bits F of U_V for the projector readout: the arithmetic share eps/3 of the error budget,
+    with the readout error at most 2 D_Phi delta, needs delta <= eps / (6 D_Phi); F is the smallest
+    integer with C_UV (N + 16) 2^-F <= eps / (6 D_Phi)."""
+    _, d = filter_poly(rho, eps / 3)
+    return max(int(math.ceil(math.log2(C_UV * (N + 16) * 6 * d / eps))), int(math.log2(N)))
+
+
+def uv_toffoli(N, F):
+    """Toffoli gates of one application of U_V (compute plus uncompute), from the compiled circuit."""
+    from ..isometry import IsometryCircuit
+    return IsometryCircuit(int(math.log2(N)), F).resources()["toffoli_total"]
+
+
 def quantum_toffoli(N, eps, rho=10.0):
     """Toffoli gates of the projector readout, median of 5 runs: 5 (2 N_ae - 1) D_Phi queries to U_H, one query
-    = U_V + 2 oracle calls; U_V = 44,462 Toffoli at N = 1024 [suresh2026preconditioning] scaled by
-    (log2 N / 10)^2; oracle 333 + 68 (L - 5) Toffoli (compiled counts)."""
+    = U_V + 2 oracle calls; U_V compiled with F = uv_bits(N, eps, rho); oracle 333 + 68 (L - 5) Toffoli
+    (compiled counts)."""
     _, d = filter_poly(rho, eps / 3); Nae = math.ceil(3 * math.pi / eps)
-    L = round(math.log(N, 4)); TV = 44462 * (math.log2(N) / 10) ** 2; TO = 333 + 68 * (L - 5)
+    L = round(math.log(N, 4)); TV = uv_toffoli(N, uv_bits(N, eps, rho)); TO = 333 + 68 * (L - 5)
     return 5 * (2 * Nae - 1) * d * (TV + 2 * TO)
 
 
