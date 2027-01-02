@@ -375,6 +375,43 @@ def check_classical_cost():
         assert np.mean(ops) < fr.readout.C_CL
 
 
+def check_uv_precision():
+    """Sec. 7: fractional bits of U_V for the projector readout. The block error delta of the compiled U_V
+    (every wavenumber, gate by gate) is at most C_UV (N + 16) 2^-F for N = 8 to 256 and F = 12 to 44; at N = 16 the readout error of
+    the finite-F circuit is at most 2 D_Phi delta; F and the Toffoli count of U_V at N = 1024."""
+    from quantumpoissonhomogenization.isometry import IsometryCircuit, vhat_exact
+    for n in range(3, 9):
+        N = 2 ** n; VE = np.array([vhat_exact(N, k // N, k % N) for k in range(1, N * N)])
+        ratios = []
+        for F in range(12, 45, 4):
+            Q, _ = IsometryCircuit(n, F).simulate()
+            ratios.append(np.linalg.norm(Q[1:, :8, 0] - VE, axis=1).max() / ((N + 16) * 2.0 ** -F))
+        print(f"       N = {N:4d}: delta / ((N + 16) 2^-F) for F = 12, 16, ..., 44: " + ", ".join(f"{r:.2f}" for r in ratios))
+        assert max(ratios) <= fr.readout.C_UV
+    N, n, L = 16, 4, 2; V = operators(N)[0]; f, d = filter_poly(RHO, EPS_P)
+    F1 = np.exp(-2j * np.pi * np.outer(np.arange(N), np.arange(N)) / N) / np.sqrt(N); Fm = np.kron(F1, F1)
+
+    def fval(Vm, chi):
+        St = sigma_tilde(chi, RHO); H = np.sqrt(St)[:, None] * Vm; g = np.sqrt(St) * ehat(N)
+        U, sv, _ = np.linalg.svd(H, full_matrices=False); a = np.abs(U.conj().T @ g) ** 2
+        return f(0.0) * (g @ g - a.sum()) + np.sum(f(np.minimum(sv, 1.0)) * a)
+    chis = [carpet(N, L, s, 2).ravel() for s in paper_seeds(64)[:8]]
+    refs = [fval(V.astype(complex), c) for c in chis]
+    for F in (12, 16, 20, 24):
+        Q, _ = IsometryCircuit(n, F).simulate(); BD = np.zeros((8 * N * N, N * N), complex)
+        for k in range(N * N):
+            BD[8 * k:8 * k + 8, k] = Q[k, :8, 0]
+        Vt = np.kron(Fm.conj().T, np.eye(8)) @ BD @ Fm; dl = np.linalg.norm(Vt - V, 2)
+        err = max(abs(fval(Vt, c) - r) for c, r in zip(chis, refs))
+        print(f"       N = 16, F = {F}: delta = {dl:.1e}, readout error {err:.1e} (bound 2 D_Phi delta = {2 * d * dl:.1e})")
+        assert err <= 2 * d * dl
+    for eps, F0, T0 in ((1e-2, 26, 15577), (1e-4, 33, 24506)):
+        F = fr.uv_bits(1024, eps); T = fr.uv_toffoli(1024, F)
+        print(f"       N = 1024, eps = {eps:.0e}: F = {F}, U_V = {T:,} Toffoli gates (F = 45: {fr.uv_toffoli(1024, 45):,})")
+        assert (F, T) == (F0, T0)
+    assert fr.uv_toffoli(1024, 45) == 44462
+
+
 def check_crossover():
     """Sec. 7, Figure 10: classical and quantum run times against N, and where they cross."""
     Ns = 2 ** np.arange(6, 21)
@@ -383,7 +420,11 @@ def check_crossover():
         k = int(np.argmax(r > 1))
         print(f"       eps = {eps:.0e}: run times cross between N = 2^{int(np.log2(Ns[k - 1]))} and "
               f"2^{int(np.log2(Ns[k]))}; quantum time there {fr.quantum_toffoli(Ns[k], eps) * fr.T_TOF:.2e} s")
-        assert r[0] < 1
+        assert r[0] < 1 and int(np.log2(Ns[k])) == {1e-2: 19, 1e-4: 16}[eps]
+    q, c = fr.quantum_toffoli(1024, 1e-2), fr.classical_ops(1024, 1e-2)
+    print(f"       N = 1024, eps = 1e-2: {c:.1e} operations ({c * fr.T_OP:.0f} s), {q:.2e} Toffoli gates "
+          f"({q * fr.T_TOF / 86400:.1f} days)")
+    assert round(c * fr.T_OP) == 9 and round(q * fr.T_TOF / 86400) == 7
     def first(eps, dim=2, s=1.0):
         for k in range(6, 21):
             N = 2 ** k
@@ -435,6 +476,7 @@ CHECKS = {
     "accuracy":      (check_accuracy,         "Sec. 6.3: amplitude-estimation error against eps"),
     "seed_std":      (check_seed_std,         "Sec. 7: seed standard deviation 0.026 at N = 64"),
     "classical_cost": (check_classical_cost,  "Sec. 7: operations per unknown of one multigrid solve"),
+    "uv_precision":  (check_uv_precision,     "Sec. 7: fractional bits of U_V for the projector readout"),
     "crossover":     (check_crossover,        "Sec. 7, Figure 10: run times and where they cross"),
     "hash_trace":    (check_hash_trace,       "App. A: specification of P and T, traced pair of elements"),
 }

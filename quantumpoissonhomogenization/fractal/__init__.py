@@ -16,13 +16,13 @@ from .hashing import (W, P, T, chi, carpet, random_carpet, iid, deterministic_ca
                       HASH, paper_seeds)
 from .oracle import geometry_oracle, run_basis, basis_input, SmallHash
 from .readout import (q_poly, filter_poly, sigma_tilde, eig_data, readout_amplitudes, ae_samples,
-                      p_median5, quantum_toffoli, classical_ops, T_OP, T_TOF)
+                      p_median5, quantum_toffoli, classical_ops, T_OP, T_TOF, uv_bits, uv_toffoli)
 from .circuit import (build_UV, build_Usig_half, build_readout, build_seed_register_readout, find_phases,
                       filtered_value, qft2d, proj_phase)
 
 __all__ = ["keff", "conn", "gradient", "operators", "ehat", "stiffness", "W", "P", "T", "chi", "carpet",
            "random_carpet", "iid", "deterministic_carpet", "feistel", "feistel_mix", "HASH", "paper_seeds",
            "geometry_oracle", "run_basis", "basis_input", "SmallHash", "q_poly", "filter_poly",
-           "sigma_tilde", "eig_data", "readout_amplitudes", "ae_samples", "p_median5", "quantum_toffoli", "classical_ops", "T_OP", "T_TOF", "build_UV",
+           "sigma_tilde", "eig_data", "readout_amplitudes", "ae_samples", "p_median5", "quantum_toffoli", "classical_ops", "T_OP", "T_TOF", "uv_bits", "uv_toffoli", "build_UV",
            "build_Usig_half", "build_readout", "build_seed_register_readout", "find_phases",
            "filtered_value", "qft2d", "proj_phase"]
